@@ -27,7 +27,7 @@ interface ContactProps {
 
 const workflowImages = [
   { src: '/image.png', alt: 'n8n workflow screenshot demonstrating AI alert triage integration' },
-  { src: '/n8n102.png', alt: 'n8n workflow screenshot showing IT helpdesk automation' },
+  { src: '/image copy.png', alt: 'n8n workflow screenshot showing IT helpdesk automation' },
   { src: '/n8n103.png', alt: 'n8n workflow screenshot showing employee onboarding and integrations' },
 ];
 

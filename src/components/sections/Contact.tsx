@@ -28,7 +28,7 @@ interface ContactProps {
 const workflowImages = [
   { src: '/image.png', alt: 'n8n workflow screenshot demonstrating AI alert triage integration' },
   { src: '/image copy.png', alt: 'n8n workflow screenshot showing IT helpdesk automation' },
-  { src: '/n8n103.png', alt: 'n8n workflow screenshot showing employee onboarding and integrations' },
+  { src: '/image copy 2.png', alt: 'n8n workflow screenshot showing employee onboarding and integrations' },
 ];
 
 export const Contact: React.FC<ContactProps> = ({ formData, errors, touched, handleInputChange, handleBlur, handleSubmit, isSubmitting, submissionStatus }) => {

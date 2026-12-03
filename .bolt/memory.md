@@ -2,34 +2,34 @@
 
 ## Product intent & audience
 
-- Project for **Gauntlet Group** (`gauntlet-group.com`); building AI agent discovery and interoperability infrastructure.
-- Implements emerging agent-protocol standards: MCP (Model Context Protocol), A2A (Agent-to-Agent), DNS-AID (agent DNS discovery), ARD (Agent Resource Discovery catalog).
-- Audience: external AI agents/services that need to discover, authenticate, and interact with Gauntlet Group's agent endpoints.
+- Project for **Gauntlet Group** (`gauntlet-group.com`) — a single-page marketing site for an AI & IT automation business serving growing/UK small businesses.
+- Uses Microsoft 365, Azure, n8n; sections: services, about, process, why-us, FAQ, book-call, contact.
+- Also hosts AI agent discovery infrastructure: MCP server, A2A, DNS-AID (agent DNS discovery), ARD catalog (`/.well-known/ai-catalog.json`) for external agents/services.
 
 ## Brand personality & voice
 
-- Technical, protocol-oriented documentation; clear and instructional tone.
-- User communicates informally, prefers direct step-by-step guidance over verbose explanation.
+- Technical, clear, instructional documentation tone for agent-protocol content.
+- User communicates informally; prefers direct, structured breakdowns (tables/status summaries) over verbose prose.
 
 ## Visual design & UX direction
 
-- Stack: Vite + React (JSX), Tailwind CSS, Lucide React icons. No additional UI/icon packages unless explicitly requested.
-- User expects production-quality, non-generic designs when UI work is requested.
-- Current work is backend/infra-focused (JSON files, DNS records) — no visible UI changes in scope yet.
+- Stack: Vite + React (JSX), Tailwind CSS, Lucide React icons; no extra UI/icon packages unless requested.
+- Production-quality, non-generic designs expected when UI work is requested.
+- SEO setup in index.html: title + meta description, full Open Graph (`og:image` at `/og-image.png`, locale `en_GB`), Twitter `summary_large_image` card, canonical URL, three JSON-LD schemas (Organization, WebSite, LocalBusiness with UK hours/phone), `lang="en"`, no-JS fallback H1/p, font preconnect/preload, security headers (nosniff, SAMEORIGIN, Referrer-Policy).
+- Favicon still default `/vite.svg` — should be replaced with brand logo.
 
 ## Decisions, constraints & rationale
 
-- **Auth.md heading**: must be `# Auth.md` (capital M) for scanner recognition; lowercase `m` fails validation.
-- **ARD catalog** (`/.well-known/ai-catalog.json`): includes a `host` object at top level; entries need `displayName` and `representativeQueries`. URN identifier pattern: `urn:air:gauntlet-group.com:...`.
-- **Catalog entries** planned: MCP server, Agent Skills index (`/.well-known/agent-skills/index.json`), OpenAPI description (`/api/mcp-openapi.json`), service status (`/api/status.json`).
-- **DNS-AID deferred**: user chose to skip code changes for DNS-AID and handle it manually via Netlify/Cloudflare guide. Netlify DNS UI does not support SVCB records.
-- **DNS-AID records needed**: two SVCB records — `_index._agents` (alpn="https" port=443) and `_a2a._agents` (alpn="a2a" port=443), both priority 1, target `gauntlet-group.com.`
-- Current nameservers: `dns1–4.p02.nsone.net` (NS1 via Netlify).
-- Recommended DNS path: move DNS to Cloudflare (free) for SVCB + DNSSEC support; keep Netlify for hosting.
+- **Auth.md heading**: must be `# Auth.md` (capital M) for scanner recognition.
+- **ARD catalog** (`/.well-known/ai-catalog.json`): top-level `host` object; entries need `displayName` and `representativeQueries`; URN pattern `urn:air:gauntlet-group.com:...`. Planned entries: MCP server, Agent Skills index (`/.well-known/agent-skills/index.json`), OpenAPI (`/api/mcp-openapi.json`), status (`/api/status.json`).
+- **DNS-AID**: user handles manually via registrar; needs two SVCB records — `_index._agents` (alpn="https" port=443) and `_a2a._agents` (alpn="a2a" port=443), priority 1, target `gauntlet-group.com.` Netlify DNS UI lacks SVCB support.
+- **DNS plan**: move DNS to Cloudflare (free) for SVCB + DNSSEC; keep Netlify for hosting. Current nameservers `dns1–4.p02.nsone.net` (NS1 via Netlify).
+- **SEO audit findings (user requested full breakdown)**: sitemap exists but `lastmod` stale (2026-07-20); robots.txt good with Content-Signal AI-training opt-out; no blog/content pages (limits long-tail reach for terms like "IT automation for small businesses UK").
 
 ## Open questions & assumptions
 
-- Assumed user has access to domain registrar to add DS record for DNSSEC.
-- Assumed NS1 direct account may not exist separately from Netlify (Option B may not be viable).
-- Verification URL for DNS-AID: `https://cloudflare-dns.com/dns-query?name=_index._agents.gauntlet-group.com&type=SVCB`
-- Full scope of agent endpoints beyond the four catalog entries is not yet confirmed.
+- Assumed user has registrar access to add DS record for DNSSEC.
+- Assumed no separate NS1 account (Option B likely not viable).
+- Verification URL: `https://cloudflare-dns.com/dns-query?name=_index._agents.gauntlet-group.com&type=SVCB`
+- Whether user wants favicon replaced and blog/content pages added (open follow-ups from SEO audit).
+- Full scope of agent endpoints beyond the four catalog entries not yet confirmed.
